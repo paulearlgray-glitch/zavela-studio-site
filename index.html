@@ -549,9 +549,9 @@ body{padding-top:72px}
 
 <script>
 {
-let CUR=(()=>{try{const q=location.search.match(/cur=(usd|zar)/i);if(q)return q[1].toLowerCase()==='usd'?'u':'z';const v=localStorage.getItem('zv_cur');if(v==='u'||v==='z')return v}catch(e){}
+let CUR=(()=>{try{const q=location.search.match(/cur=(usd|zar)/i);if(q)return q[1].toLowerCase()==='usd'?'u':'z';const v=sessionStorage.getItem('zv_cur');if(v==='u'||v==='z')return v}catch(e){}
  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
- return tz==='Africa/Johannesburg'||/-ZA$/i.test(navigator.language||'')?'z':'u'})();
+ return /^Africa\/(Johannesburg|Maseru|Mbabane)$/.test(tz)||/-ZA$/i.test(navigator.language||'')?'z':'u'})();
 window.CUR=CUR;
 const R=v=>{const n=typeof v==='object'?v[CUR]:v;return CUR==='u'?'$'+Math.round(n).toLocaleString('en-US'):'R'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
 const phone=(id,alt)=>`<div class="ph"><div class="sc"><div class="sb" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 40 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="23" y="1" width="14" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="25" y="3" width="9" height="6" rx="1.5"/><rect x="38" y="4" width="1.6" height="4" rx=".8"/></svg></div><span class="di"></span><img src="img/${id}-m.webp" alt="${alt}" width="390" height="844" loading="lazy"><span class="gl"></span></div></div>`;
@@ -601,8 +601,11 @@ const applyCur=()=>{window.CUR=CUR;document.querySelectorAll('[data-z]').forEach
  document.getElementById('cur-l').textContent=CUR==='u'?'Prices in US dollars':'Prices in South African rand';
  document.querySelectorAll('.cs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===CUR?'true':'false'));
  draw();calc();};
-document.querySelectorAll('.cs button').forEach(b=>b.onclick=()=>{CUR=b.dataset.c;try{localStorage.setItem('zv_cur',CUR)}catch(e){}applyCur();});
+document.querySelectorAll('.cs button').forEach(b=>b.onclick=()=>{CUR=b.dataset.c;try{sessionStorage.setItem('zv_cur',CUR)}catch(e){}applyCur();});
 applyCur();
+try{localStorage.removeItem('zv_cur')}catch(e){}
+(()=>{let pick=false;try{pick=/cur=/i.test(location.search)||!!sessionStorage.getItem('zv_cur')}catch(e){}
+ if(pick)return;fetch('/cdn-cgi/trace').then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^loc=([A-Z]{2})$/m);if(!m)return;const c=m[1]==='ZA'?'z':'u';try{if(sessionStorage.getItem('zv_cur'))return}catch(e){}if(c!==CUR){CUR=c;window.CUR=c;applyCur();}}).catch(()=>{});})();
 document.getElementById('q-send').addEventListener('click',()=>{const q=window.__q;document.getElementById(plan==='store'?'n2':'n1').checked=true;document.getElementById('f-m').value='My quote: '+q.lines.map(l=>l[0]).join(', ')+'. Total '+R(q.tot)+(q.mo?' plus '+R(q.mo)+' a month':'')+'.';});
 
 const bg=document.getElementById('burger'),mm=document.getElementById('mmenu');
