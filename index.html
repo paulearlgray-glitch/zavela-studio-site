@@ -344,6 +344,8 @@ footer .ab{color:var(--mute);font-size:15px;max-width:34ch;margin-top:14px}
  .duo .ph,.case.flip .duo .ph{position:relative;left:auto;right:auto;bottom:auto;--w:min(56vw,230px);width:var(--w)}
 }
 
+.row .rl{display:grid;justify-items:center;gap:18px;text-decoration:none;color:inherit;border-radius:12px}
+.row .rl:hover .ru{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 /* realistic laptop: thin bezel, notch, silver aluminium base */
 .lp .lid{position:relative;border-radius:clamp(10px,1.2vw,18px) clamp(10px,1.2vw,18px) 3px 3px;padding:2.1% 2.1% 2.6%;background:#060606;box-shadow:0 0 0 1.5px #3a3a3d,0 0 0 2.5px #1c1c1e,inset 0 0 0 1px rgba(255,255,255,.05)}
 .lp .lid::before{content:none}
@@ -582,7 +584,7 @@ const SITES=[
  {id:'pricebash',n:'Price Bash',u:'pricebash.co.za',href:'https://pricebash.co.za',k:'Tech deals, online store',w:'A busy deals store where every phone is listed by condition, storage and colour.',d:['12 month warranty shown on every product','Live countdowns for deal weeks','Nationwide courier delivery']},
  {id:'webecome',n:'WeBecome',u:'webecome.co.za',href:'https://webecome.co.za',k:'Staffing, business website',w:'A staffing company site built to win large employers in the first ten seconds.',d:['Staff request form on the first screen','Clear promises: shortlist in 48 hours','Separate path for job seekers']}
 ];
-document.getElementById('row').innerHTML=SITES.map(s=>`<figure>${phone(s.id,s.n+' on a phone')}<figcaption><b>${s.n}</b>${s.u}</figcaption></figure>`).join('');
+document.getElementById('row').innerHTML=SITES.map(s=>`<figure><a class="rl" href="${s.href}" target="_blank" rel="noopener" aria-label="Open ${s.n}, ${s.u}, in a new tab">${phone(s.id,s.n+' on a phone')}<figcaption><b>${s.n}</b><span class="ru">${s.u} <span aria-hidden="true">&#8599;</span></span></figcaption></a></figure>`).join('');
 document.getElementById('cases').innerHTML=SITES.map((s,i)=>`<article class="case${i%2?' flip':''}"><div class="tx"><p class="kind">${s.k}</p><h3>${s.n}</h3><p class="what">${s.w}</p><ul class="done">${s.d.map(x=>`<li>${x}</li>`).join('')}</ul><a class="go" href="${s.href}">Visit ${s.u} <span aria-hidden="true">↗</span></a></div><div class="duo"><div class="lp"><div class="lid"><img src="img/${s.id}.webp" alt="${s.n} on a laptop" width="1600" height="1000" loading="lazy"></div><div class="base"></div></div>${phone(s.id,s.n+' on a phone')}</div></article>`).join('');
 
 const PLANS=[
